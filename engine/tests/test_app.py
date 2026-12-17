@@ -103,6 +103,16 @@ def test_speak_returns_each_format(api, format, magic):
     assert reply.status_code == 200 and reply.content.startswith(magic)
 
 
+def test_speaking_directly_stores_nothing(api, tmp_path):
+    """Other apps on this Mac speak private text through this route."""
+    def stored():  # -shm holds SQLite's locks, which change on every read
+        return {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file() and not p.name.endswith("-shm")}
+    before = stored()
+    reply = api.post("/speak/stream", json={"text": "A private line. And another.", "voice_id": "sabine"})
+    assert reply.status_code == 200 and reply.content
+    assert stored() == before and api.get("/takes").json() == []
+
+
 def test_cloning_needs_consent_and_a_sensible_recording(api):
     form = {"name": "Me", "language": "english"}
     assert "agreed" in api.post("/voices/clone", data=form, files=upload(5)).json()["detail"]

@@ -18,6 +18,7 @@ CLONE = "mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit"
 DESIGN = "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit"
 LISTEN = "mlx-community/whisper-large-v3-turbo"
 LISTEN_PROCESSOR = "openai/whisper-large-v3-turbo"
+IDLE_SECONDS = 600
 
 _guessed: list[str] = []
 
@@ -46,6 +47,8 @@ class Speech:
         self._worker = ThreadPoolExecutor(1, thread_name_prefix="speech")
         self._kokoro = None
         self._large: tuple[str, object] = ("", None)
+        self._idle = threading.Timer(0, lambda: None)
+        mx.set_cache_limit(256 * 1024 * 1024)  # MLX otherwise keeps gigabytes of freed memory
 
     def speak(self, text: str, voice: dict, speed: float = 1.0, temperature: float | None = None,
               seed: int | None = None, on_guess: Callable[[list[str]], None] = lambda words: None) -> Iterator[np.ndarray]:
@@ -97,10 +100,13 @@ class Speech:
                                           stream=True, streaming_interval=0.32)
 
     def _load(self, repo: str):
-        """Keep one large model in memory at a time."""
+        """Keep one large model in memory at a time, and none once it has been idle for a while."""
+        self._idle.cancel()
+        self._idle = threading.Timer(IDLE_SECONDS, lambda: self._worker.submit(self._release))
+        self._idle.daemon = True
+        self._idle.start()
         if self._large[0] != repo:
-            self._large = ("", None)
-            mx.clear_cache()
+            self._release()
             if repo == LISTEN:
                 from transformers import WhisperProcessor
                 model = load_listener(repo)
@@ -109,6 +115,10 @@ class Speech:
                 model = load_speaker(repo)
             self._large = (repo, model)
         return self._large[1]
+
+    def _release(self):
+        self._large = ("", None)
+        mx.clear_cache()
 
 
 def _cap(text: str) -> int:

@@ -1,11 +1,58 @@
 #!/bin/sh
-# Starts the speech engine and the studio. Press Ctrl+C to stop both.
+# ./genesis               Starts the studio, and the speech engine if it isn't running. Press Ctrl+C to stop both.
+# ./genesis login on|off  Keeps the speech engine running from login, or stops doing that.
 set -e
 cd "$(dirname "$0")"
+engine="http://127.0.0.1:${GENESIS_PORT:-8757}/voices"
+running() { curl -fs -o /dev/null --max-time 5 "$engine"; }
 command -v ffmpeg >/dev/null || { echo "ffmpeg is needed. Install it with: brew install ffmpeg"; exit 1; }
-(cd engine && uv sync --quiet)
+
+if [ "$1" = login ]; then
+  label=local.nautical-genesis.engine
+  plist="$HOME/Library/LaunchAgents/$label.plist"
+  case "$2" in on|off) ;; *) echo "Use: ./genesis login on, or ./genesis login off"; exit 1;; esac
+  launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+  rm -f "$plist"
+  [ "$2" = off ] && { echo "The speech engine is stopped and won't start at login."; exit; }
+  engine="http://127.0.0.1:8757/voices"
+  tries=0
+  while running || launchctl print "gui/$(id -u)/$label" >/dev/null 2>&1; do
+    tries=$((tries + 1))
+    [ $tries -lt 15 ] || { echo "Genesis is already running. Stop it with Ctrl+C, then try again."; exit 1; }
+    sleep 1
+  done
+  (cd engine && uv sync --quiet)
+  mkdir -p "$HOME/Library/LaunchAgents"
+  # Output is thrown away because the speech libraries can print parts of the text they read.
+  engine/.venv/bin/python - "$plist" "$label" "$PWD/engine" "$(dirname "$(command -v ffmpeg)")" <<'END'
+import plistlib, sys
+path, label, folder, ffmpeg = sys.argv[1:]
+plistlib.dump({
+    "Label": label,
+    "ProgramArguments": [f"{folder}/.venv/bin/python", "-m", "genesis"],
+    "WorkingDirectory": folder,
+    "EnvironmentVariables": {"PATH": f"{ffmpeg}:/usr/bin:/bin", "GENESIS_WARM": "sabine"},
+    "RunAtLoad": True,
+    "KeepAlive": True,
+    "ProcessType": "Interactive",
+    "StandardOutPath": "/dev/null",
+    "StandardErrorPath": "/dev/null",
+}, open(path, "wb"))
+END
+  launchctl bootstrap "gui/$(id -u)" "$plist"
+  tries=0
+  until running; do
+    tries=$((tries + 1))
+    [ $tries -lt 60 ] || { echo "The speech engine did not start. Run ./genesis to see why."; exit 1; }
+    sleep 1
+  done
+  echo "The speech engine is running and will start at login."
+  exit
+fi
+
+running || (cd engine && uv sync --quiet)
 cd web && pnpm install --silent && pnpm build >/dev/null && cd ..
 trap 'kill 0' EXIT INT TERM
-(cd engine && uv run python -m genesis) &
+if running; then echo "Using the speech engine that is already running."; else (cd engine && uv run python -m genesis) & fi
 (cd web && pnpm start -p "${PORT:-3000}" -H 127.0.0.1) &
 wait

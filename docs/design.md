@@ -18,7 +18,7 @@ Moving to a cloud GPU means moving `engine/` and pointing `web/` at its new addr
 | Designing voices | Qwen3-TTS 1.7B VoiceDesign 8-bit | 0.9-1.1x real time | Apache 2.0 |
 | Checking | Whisper large-v3-turbo | not measured | MIT, per the OpenAI model card |
 
-Only one large model stays in memory at a time.
+Only one large model stays in memory at a time. It is released after 10 minutes without use, because the engine can run all day (`./genesis login on`); the next passage in a cloned or designed voice then takes a few seconds longer to start. Kokoro stays loaded. MLX's cache of freed memory is capped at 256 MB: without the cap, memory between requests reached 3.4 GB and peaked at 5.3 GB on long text.
 
 ## Approaches considered
 
