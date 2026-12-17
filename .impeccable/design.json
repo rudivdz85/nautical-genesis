@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T16:45:59Z",
+  "title": "Design System: Nautical Genesis",
+  "extensions": {
+    "colorMeta": {
+      "rubric": {
+        "role": "primary",
+        "displayName": "Rubric Red",
+        "canonical": "#c4122f",
+        "tonalRamp": [
+          "#a30f27",
+          "#c4122f"
+        ]
+      },
+      "rubric-deep": {
+        "role": "primary",
+        "displayName": "Deep Rubric",
+        "canonical": "#a30f27",
+        "tonalRamp": [
+          "#a30f27",
+          "#c4122f"
+        ]
+      },
+      "lapis-900": {
+        "role": "secondary",
+        "displayName": "Deep Lapis",
+        "canonical": "#14205a",
+        "tonalRamp": [
+          "#14205a",
+          "#1e2f7a",
+          "#6f80bb",
+          "#cbd5ee",
+          "#e6ebf7"
+        ]
+      },
+      "lapis-700": {
+        "role": "secondary",
+        "displayName": "Lapis",
+        "canonical": "#1e2f7a",
+        "tonalRamp": [
+          "#14205a",
+          "#1e2f7a",
+          "#6f80bb",
+          "#cbd5ee",
+          "#e6ebf7"
+        ]
+      },
+      "lapis-300": {
+        "role": "secondary",
+        "displayName": "Lapis Outline",
+        "canonical": "#6f80bb",
+        "tonalRamp": [
+          "#14205a",
+          "#1e2f7a",
+          "#6f80bb",
+          "#cbd5ee",
+          "#e6ebf7"
+        ]
+      },
+      "lapis-200": {
+        "role": "secondary",
+        "displayName": "Lapis Rule",
+        "canonical": "#cbd5ee",
+        "tonalRamp": [
+          "#14205a",
+          "#1e2f7a",
+          "#6f80bb",
+          "#cbd5ee",
+          "#e6ebf7"
+        ]
+      },
+      "lapis-100": {
+        "role": "secondary",
+        "displayName": "Lapis Wash",
+        "canonical": "#e6ebf7",
+        "tonalRamp": [
+          "#14205a",
+          "#1e2f7a",
+          "#6f80bb",
+          "#cbd5ee",
+          "#e6ebf7"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Cool Page",
+        "canonical": "#f5f7fb"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14161f"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#4b5470"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page headings and the script title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The product name in the navigation."
+      },
+      "script": {
+        "displayName": "Script",
+        "purpose": "Passage text in the editor."
+      },
+      "script-list": {
+        "displayName": "Script in lists",
+        "purpose": "Passage text in History."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Controls, descriptions and states."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Panel headings, voice names and primary buttons."
+      },
+      "helper": {
+        "displayName": "Helper",
+        "purpose": "Hints below fields."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "press",
+        "value": "scale 0.97, 90ms, outQuad",
+        "purpose": "Anime.js. Pointer down on a shared button."
+      },
+      {
+        "name": "release",
+        "value": "scale 1, 140ms, outQuart",
+        "purpose": "Anime.js. Pointer up or pointer leave."
+      },
+      {
+        "name": "note-reveal",
+        "value": "clip width from 0, 400ms, outQuart",
+        "purpose": "Anime.js. The passage's take changes to another take."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "calm() matches prefers-reduced-motion: reduce; no animation is created and the end state shows at once."
+      },
+      {
+        "name": "playback-fill",
+        "value": "audio clock, every animation frame, no easing",
+        "purpose": "Red notes, elapsed time and player position. Not gated by reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Staff",
+      "kind": "custom",
+      "description": "Signature. The pitch of a take as square notes: empty, ready, partly played and outdated. The melody here is illustrative.",
+      "html": "<div class=\"ds-staffs\"><svg class=\"ds-staff\" width=\"100%\" height=\"48\" aria-hidden=\"true\"><line class=\"ds-staff-line\" x2=\"100%\" y1=\"9\" y2=\"9\" stroke-opacity=\"0.3\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"19\" y2=\"19\" stroke-opacity=\"0.3\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"29\" y2=\"29\" stroke-opacity=\"0.3\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"39\" y2=\"39\" stroke-opacity=\"0.3\"/></svg><svg class=\"ds-staff\" width=\"100%\" height=\"48\" aria-hidden=\"true\"><line class=\"ds-staff-line\" x2=\"100%\" y1=\"9\" y2=\"9\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"19\" y2=\"19\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"29\" y2=\"29\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"39\" y2=\"39\" stroke-opacity=\"0.55\"/><g class=\"ds-staff-note\" opacity=\"1\"><rect x=\"0\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"11.5\" x2=\"11.5\" y1=\"29\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"11\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"22.5\" x2=\"22.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"22\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"44\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"66\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"77\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"88\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"99\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"110.5\" x2=\"110.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"110\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"121.5\" x2=\"121.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"121\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"132.5\" x2=\"132.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"132\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"143.5\" x2=\"143.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"143\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"154.5\" x2=\"154.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"154\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"187\" y=\"15\" width=\"8\" height=\"8\"/><line x1=\"198.5\" x2=\"198.5\" y1=\"19\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"198\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"209\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"220.5\" x2=\"220.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"220\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"231\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"242.5\" x2=\"242.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"242\" y=\"30\" width=\"8\" height=\"8\"/><rect x=\"253\" y=\"30\" width=\"8\" height=\"8\"/></g></svg><svg class=\"ds-staff\" width=\"100%\" height=\"48\" aria-hidden=\"true\"><line class=\"ds-staff-line\" x2=\"100%\" y1=\"9\" y2=\"9\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"19\" y2=\"19\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"29\" y2=\"29\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"39\" y2=\"39\" stroke-opacity=\"0.55\"/><g class=\"ds-staff-note\" opacity=\"1\"><rect x=\"0\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"11.5\" x2=\"11.5\" y1=\"29\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"11\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"22.5\" x2=\"22.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"22\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"44\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"66\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"77\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"88\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"99\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"110.5\" x2=\"110.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"110\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"121.5\" x2=\"121.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"121\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"132.5\" x2=\"132.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"132\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"143.5\" x2=\"143.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"143\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"154.5\" x2=\"154.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"154\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"187\" y=\"15\" width=\"8\" height=\"8\"/><line x1=\"198.5\" x2=\"198.5\" y1=\"19\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"198\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"209\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"220.5\" x2=\"220.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"220\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"231\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"242.5\" x2=\"242.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"242\" y=\"30\" width=\"8\" height=\"8\"/><rect x=\"253\" y=\"30\" width=\"8\" height=\"8\"/></g><clipPath id=\"ds-played\"><rect width=\"125\" height=\"48\"/></clipPath><g class=\"ds-staff-played\" clip-path=\"url(#ds-played)\"><rect x=\"0\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"11.5\" x2=\"11.5\" y1=\"29\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"11\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"22.5\" x2=\"22.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"22\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"44\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"66\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"77\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"88\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"99\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"110.5\" x2=\"110.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"110\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"121.5\" x2=\"121.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"121\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"132.5\" x2=\"132.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"132\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"143.5\" x2=\"143.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"143\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"154.5\" x2=\"154.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"154\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"187\" y=\"15\" width=\"8\" height=\"8\"/><line x1=\"198.5\" x2=\"198.5\" y1=\"19\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"198\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"209\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"220.5\" x2=\"220.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"220\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"231\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"242.5\" x2=\"242.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"242\" y=\"30\" width=\"8\" height=\"8\"/><rect x=\"253\" y=\"30\" width=\"8\" height=\"8\"/></g></svg><svg class=\"ds-staff\" width=\"100%\" height=\"48\" aria-hidden=\"true\"><line class=\"ds-staff-line\" x2=\"100%\" y1=\"9\" y2=\"9\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"19\" y2=\"19\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"29\" y2=\"29\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"39\" y2=\"39\" stroke-opacity=\"0.55\"/><g class=\"ds-staff-note\" opacity=\"0.45\"><rect x=\"0\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"11.5\" x2=\"11.5\" y1=\"29\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"11\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"22.5\" x2=\"22.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"22\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"44\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"66\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"77\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"88\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"99\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"110.5\" x2=\"110.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"110\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"121.5\" x2=\"121.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"121\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"132.5\" x2=\"132.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"132\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"143.5\" x2=\"143.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"143\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"154.5\" x2=\"154.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"154\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"187\" y=\"15\" width=\"8\" height=\"8\"/><line x1=\"198.5\" x2=\"198.5\" y1=\"19\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"198\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"209\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"220.5\" x2=\"220.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"220\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"231\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"242.5\" x2=\"242.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"242\" y=\"30\" width=\"8\" height=\"8\"/><rect x=\"253\" y=\"30\" width=\"8\" height=\"8\"/></g><line class=\"ds-staff-strike\" x2=\"264\" y1=\"24\" y2=\"24\" stroke-width=\"2\"/></svg></div>",
+      "css": ".ds-staff { display: block; min-width: 264px; } .ds-staff-line { stroke: var(--color-rubric); } .ds-staff-note { fill: currentColor; color: var(--color-ink); } .ds-staff-played { fill: currentColor; color: var(--color-rubric); } .ds-staff-strike { stroke: var(--color-ink); }"
+    },
+    {
+      "name": "Selected passage",
+      "kind": "custom",
+      "refersTo": "passage-selected",
+      "description": "Play, voice, length and state above the staff and the script text.",
+      "html": "<div class=\"ds-passage\"><div class=\"ds-passage-head\"><button class=\"ds-passage-play\" aria-label=\"Play from here\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M7 5v14l11-7z\"/></svg></button><span class=\"ds-passage-voice\">Maren</span><span class=\"ds-passage-meta\">0:03</span><span class=\"ds-passage-meta\">Checked</span></div><svg class=\"ds-staff\" width=\"100%\" height=\"48\" aria-hidden=\"true\"><line class=\"ds-staff-line\" x2=\"100%\" y1=\"9\" y2=\"9\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"19\" y2=\"19\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"29\" y2=\"29\" stroke-opacity=\"0.55\"/><line class=\"ds-staff-line\" x2=\"100%\" y1=\"39\" y2=\"39\" stroke-opacity=\"0.55\"/><g class=\"ds-staff-note\" opacity=\"1\"><rect x=\"0\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"11.5\" x2=\"11.5\" y1=\"29\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"11\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"22.5\" x2=\"22.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"22\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"44\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"66\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"77\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"88\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"99\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"110.5\" x2=\"110.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"110\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"121.5\" x2=\"121.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"121\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"132.5\" x2=\"132.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"132\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"143.5\" x2=\"143.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"143\" y=\"30\" width=\"8\" height=\"8\"/><line x1=\"154.5\" x2=\"154.5\" y1=\"34\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"154\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"187\" y=\"15\" width=\"8\" height=\"8\"/><line x1=\"198.5\" x2=\"198.5\" y1=\"19\" y2=\"24\" stroke=\"currentColor\"/><rect x=\"198\" y=\"20\" width=\"8\" height=\"8\"/><rect x=\"209\" y=\"20\" width=\"8\" height=\"8\"/><line x1=\"220.5\" x2=\"220.5\" y1=\"24\" y2=\"29\" stroke=\"currentColor\"/><rect x=\"220\" y=\"25\" width=\"8\" height=\"8\"/><rect x=\"231\" y=\"25\" width=\"8\" height=\"8\"/><line x1=\"242.5\" x2=\"242.5\" y1=\"29\" y2=\"34\" stroke=\"currentColor\"/><rect x=\"242\" y=\"30\" width=\"8\" height=\"8\"/><rect x=\"253\" y=\"30\" width=\"8\" height=\"8\"/></g></svg><textarea class=\"ds-passage-text\" rows=\"1\" aria-label=\"Passage text\">Nobody minds.</textarea></div>",
+      "css": ".ds-passage { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: var(--color-ink); background: #fff; border-radius: 0.5rem; padding: 0.75rem; box-shadow: 0 0 0 1px var(--color-lapis-300); } .ds-passage:has(textarea:focus) { box-shadow: 0 0 0 2px var(--color-lapis-700); } .ds-passage-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; min-height: 2.25rem; } .ds-passage-voice { font-weight: 600; } .ds-passage-meta { color: #4b5470; font-variant-numeric: tabular-nums; } .ds-passage-text { display: block; box-sizing: border-box; width: 100%; margin-top: 0.25rem; padding: 0; border: 0; border-radius: 0.25rem; outline: none; resize: none; field-sizing: content; background: transparent; color: inherit; caret-color: var(--color-rubric); font-family: 'Gentium Plus', Georgia, serif; font-size: 1.25rem; line-height: 1.625; } .ds-passage-play { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; border: 0; border-radius: 0.375rem; cursor: pointer; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; background: transparent; color: var(--color-lapis-700); } .ds-passage-play:hover { background: #e6ebf7; } .ds-passage-play:focus-visible { outline: 2px solid var(--color-lapis-700); outline-offset: 2px; }  .ds-staff { display: block; min-width: 264px; } .ds-staff-line { stroke: var(--color-rubric); } .ds-staff-note { fill: currentColor; color: var(--color-ink); } .ds-staff-played { fill: currentColor; color: var(--color-rubric); } .ds-staff-strike { stroke: var(--color-ink); }"
+    },
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action of a task. The app scales it on pointer press with Anime.js; see motion.",
+      "html": "<button class=\"ds-btn-primary\">Generate 1 passage</button>",
+      "css": ".ds-btn-primary { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; border: 0; border-radius: 0.375rem; cursor: pointer; background: var(--color-rubric); color: #fff; padding: 0.5rem 1rem; font-weight: 600; } .ds-btn-primary:hover { background: #a30f27; } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-lapis-700); outline-offset: 2px; } .ds-btn-primary:disabled { background: var(--color-lapis-200); color: #4b5470; cursor: not-allowed; }"
+    },
+    {
+      "name": "Plain button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "The default button.",
+      "html": "<button class=\"ds-btn-plain\">Redo this passage</button>",
+      "css": ".ds-btn-plain { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; border: 0; border-radius: 0.375rem; cursor: pointer; background: #fff; color: var(--color-lapis-900); padding: 0.5rem 0.875rem; box-shadow: inset 0 0 0 1px var(--color-lapis-300); } .ds-btn-plain:enabled:hover { background: #e6ebf7; } .ds-btn-plain:focus-visible { outline: 2px solid var(--color-lapis-700); outline-offset: 2px; } .ds-btn-plain:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Low-emphasis actions beside the work.",
+      "html": "<button class=\"ds-btn-quiet\">Play all</button>",
+      "css": ".ds-btn-quiet { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; border: 0; border-radius: 0.375rem; cursor: pointer; background: transparent; color: var(--color-lapis-700); padding: 0.375rem 0.625rem; } .ds-btn-quiet:enabled:hover { background: var(--color-lapis-200); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--color-lapis-700); outline-offset: 2px; } .ds-btn-quiet:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Icon button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Play, move and delete. Always has a spoken label.",
+      "html": "<button class=\"ds-btn-icon\" aria-label=\"Delete passage\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13\"/></svg></button>",
+      "css": ".ds-btn-icon { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; border: 0; border-radius: 0.375rem; cursor: pointer; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; background: transparent; color: var(--color-lapis-700); } .ds-btn-icon:enabled:hover { background: var(--color-lapis-200); } .ds-btn-icon:focus-visible { outline: 2px solid var(--color-lapis-700); outline-offset: 2px; } .ds-btn-icon:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text field with its label above.",
+      "html": "<label class=\"ds-field-label\">Seed<input class=\"ds-field\" type=\"number\" placeholder=\"New every time\"></label>",
+      "css": ".ds-field-label { display: block; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: var(--color-ink); } .ds-field { box-sizing: border-box; width: 100%; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; border: 0; border-radius: 0.375rem; background: #fff; color: var(--color-ink); caret-color: var(--color-rubric); padding: 0.5rem 0.75rem; box-shadow: inset 0 0 0 1px var(--color-lapis-300); margin-top: 0.25rem; } .ds-field::placeholder { color: #4b5470; opacity: 1; } .ds-field:focus-visible { outline: 2px solid var(--color-lapis-700); outline-offset: 2px; }"
+    },
+    {
+      "name": "Slider",
+      "kind": "input",
+      "description": "Square thumb on a thin track. The filled part comes from --fill, set from the value.",
+      "html": "<label class=\"ds-slider-label\"><span class=\"ds-slider-row\"><span>Speed</span><span>1.00×</span></span><input class=\"ds-slider\" type=\"range\" min=\"0.7\" max=\"1.4\" step=\"0.05\" value=\"1\" style=\"--fill: 42.86%\" oninput=\"this.style.setProperty('--fill', 100 * (this.value - this.min) / (this.max - this.min) + '%')\"></label>",
+      "css": ".ds-slider-label { display: block; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; color: var(--color-ink); } .ds-slider-row { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; } .ds-slider { appearance: none; width: 100%; height: 1.25rem; margin: 0.25rem 0 0; background: transparent; cursor: pointer; } .ds-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--color-lapis-700) var(--fill, 0%), var(--color-lapis-300) var(--fill, 0%)); } .ds-slider::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--color-lapis-700) var(--fill, 0%), var(--color-lapis-300) var(--fill, 0%)); } .ds-slider::-webkit-slider-thumb { appearance: none; margin-top: -5px; width: 14px; height: 14px; border: 0; border-radius: 2px; background: var(--color-lapis-700); } .ds-slider::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 2px; background: var(--color-lapis-700); } .ds-slider:focus-visible { outline: 2px solid var(--color-lapis-700); outline-offset: 2px; }"
+    },
+    {
+      "name": "Problem message",
+      "kind": "custom",
+      "refersTo": "problem",
+      "description": "An error, stated beside the work it concerns.",
+      "html": "<p class=\"ds-problem\" role=\"alert\">Record yourself or choose a file first.</p>",
+      "css": ".ds-problem { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; margin: 0; border-radius: 0.375rem; background: #fff; color: #a30f27; padding: 0.5rem 0.75rem; box-shadow: inset 0 0 0 1px var(--color-rubric); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Lapis navigation with a white current page.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Scripts</a><a class=\"ds-nav-link\" href=\"#\">Voices</a><a class=\"ds-nav-link\" href=\"#\">Pronunciation</a><a class=\"ds-nav-link\" href=\"#\">History</a></nav>",
+      "css": ".ds-nav { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; box-sizing: border-box; display: flex; flex-direction: column; gap: 0.25rem; width: 14rem; padding: 1.5rem 1rem; background: var(--color-lapis-700); } .ds-nav-link { border-radius: 0.375rem; padding: 0.5rem 0.75rem; color: #e6ebf7; text-decoration: none; } .ds-nav-link:hover { background: var(--color-lapis-900); } .ds-nav-link[aria-current=page] { background: #fff; color: var(--color-lapis-700); font-weight: 600; } .ds-nav-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sung Line",
+    "overview": "The system borrows from early chant notation: square notes on a four-line red staff, with the words beneath. Each passage of a script carries the real pitch of its current take above its text, so a flat or odd reading can be seen before it is played.\n\nAround that element the interface is a quiet working studio. A deep lapis frame holds navigation and the player, the work sits on a cool near-white page, and the controls sit in a pale lapis panel. Surfaces are flat, type is plain and readable, and red is scarce enough to find at a glance.\n\nMotion is equally sparing. There are two authored moments, the press of a button and the notes of a new take being drawn. Everything else changes instantly.",
+    "keyCharacteristics": [
+      "Real pitch drawn as square notes, at one time scale everywhere",
+      "Lapis frame, cool page, rubric red for action, playback and attention",
+      "Serif for words that will be spoken, sans for the interface",
+      "Flat surfaces separated by tone and thin outlines",
+      "Every state is written in words as well as drawn"
+    ],
+    "rules": [
+      {
+        "name": "The Pointer Press Rule",
+        "body": "Press feedback answers pointers only. Keyboard presses stay instant.",
+        "section": "overview"
+      },
+      {
+        "name": "The New Take Rule",
+        "body": "The note reveal means a different take is now in use. It never plays as a page entrance.",
+        "section": "overview"
+      },
+      {
+        "name": "The Rubric Rule",
+        "body": "As a fill or as text, red means the primary action, the played part of a line, or something that needs attention. The only other red is the staff's own lines and the text caret. Deleting is not red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Stays On Light Rule",
+        "body": "Red is not used on lapis surfaces. Errors in the player bar use Lapis Rule text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spoken Words Rule",
+        "body": "Gentium Plus is for script text only. Interface text, including script titles, uses Atkinson Hyperlegible Next.",
+        "section": "typography"
+      },
+      {
+        "name": "The Still List Rule",
+        "body": "The passage list does not shift while someone types. The line explaining why export is unavailable always keeps its space and is only made invisible, problems appear in the Generate bar instead of above the list, an outdated take stays drawn at its full height, and selection uses an outline that takes no room. A passage may still grow with its own text.",
+        "section": "layout"
+      },
+      {
+        "name": "The Pinned Action Rule",
+        "body": "Generate is in view at every window size and scroll position: at the foot of the delivery panel from 64rem, and in a bar above the player below that.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fixed Scale Rule",
+        "body": "A note is the same width in every passage and at every window size. Longer takes wrap onto more rows; they are never squeezed to fit, so lengths can be compared by eye.",
+        "section": "components"
+      },
+      {
+        "name": "The Says Why Rule",
+        "body": "The Generate button names its count (\"Generate 3 passages\") and, when disabled, its reason (\"All audio is up to date\", \"2 passages need a voice\").",
+        "section": "components"
+      },
+      {
+        "name": "The Honest Controls Rule",
+        "body": "A control the chosen voice does not support is hidden, not disabled. Changing the voice also resets any setting the new voice does not support, so nothing hidden affects the result.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep one red primary button in view per task.",
+      "Do write every state in words beside its drawing or colour.",
+      "Do set script text in Gentium Plus and everything else in Atkinson Hyperlegible Next.",
+      "Do draw notes at 11px per 0.1 seconds and wrap them onto new rows.",
+      "Do reserve space for messages that come and go while someone types.",
+      "Do check `calm()` before every new animation and skip the animation when it matches.",
+      "Do reuse the press, release and note reveal timings before adding another."
+    ],
+    "donts": [
+      "Don't use red for deleting, decoration, selection or hover on anything but the primary button.",
+      "Don't show a disabled control for something the chosen voice cannot do.",
+      "Don't scale or squeeze a staff to fit its container.",
+      "Don't animate keyboard presses, focus outlines or hover colours.",
+      "Don't add drop shadows to separate surfaces; change the tone or add a 1px outline."
+    ]
+  }
+}

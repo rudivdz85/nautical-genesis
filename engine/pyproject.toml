@@ -1,0 +1,35 @@
+[project]
+name = "genesis-engine"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "en-core-web-sm",
+    "fastapi>=0.168.2",
+    "g2p-en>=2.1.0",
+    "misaki>=0.9.4",
+    "mlx-audio==0.6.12",
+    "num2words>=0.5.14",
+    "python-multipart>=0.0.36",
+    "spacy>=3.8,<3.9",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+# Only g2p-en's weights file is used. Its dependencies are unneeded.
+override-dependencies = [
+    "distance; sys_platform == 'never'",
+    "inflect; sys_platform == 'never'",
+    "nltk; sys_platform == 'never'",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

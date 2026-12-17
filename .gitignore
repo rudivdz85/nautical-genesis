@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+node_modules/
+.next/
+.env*
+!.env.example
+data/
+.DS_Store
+.impeccable/mocks/
+.impeccable/review/
+*.tsbuildinfo

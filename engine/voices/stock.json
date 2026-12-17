@@ -1,0 +1,11 @@
+[
+  {"id": "maren", "name": "Maren", "description": "Low, unhurried and dry. Woman, late forties.", "language": "english", "engine": "clone", "audio": "maren.wav", "transcript": "The tide tables were wrong again, so we waited on the slipway and talked about nothing until the water came up."},
+  {"id": "corvin", "name": "Corvin", "description": "Light, quick and curious. Man, thirties.", "language": "english", "engine": "clone", "audio": "corvin.wav", "transcript": "The tide tables were wrong again, so we waited on the slipway and talked about nothing until the water came up."},
+  {"id": "linnea", "name": "Linnea", "description": "American English, woman.", "language": "english", "engine": "kokoro", "ref": "af_heart"},
+  {"id": "odette", "name": "Odette", "description": "American English, woman.", "language": "english", "engine": "kokoro", "ref": "af_bella"},
+  {"id": "sabine", "name": "Sabine", "description": "American English, woman.", "language": "english", "engine": "kokoro", "ref": "af_sarah"},
+  {"id": "anders", "name": "Anders", "description": "American English, man.", "language": "english", "engine": "kokoro", "ref": "am_fenrir"},
+  {"id": "callum", "name": "Callum", "description": "American English, man.", "language": "english", "engine": "kokoro", "ref": "am_michael"},
+  {"id": "harriet", "name": "Harriet", "description": "British English, woman.", "language": "english", "engine": "kokoro", "ref": "bf_emma"},
+  {"id": "edmund", "name": "Edmund", "description": "British English, man.", "language": "english", "engine": "kokoro", "ref": "bm_george"}
+]

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Starts the speech engine and the studio. Press Ctrl+C to stop both.
+set -e
+cd "$(dirname "$0")"
+command -v ffmpeg >/dev/null || { echo "ffmpeg is needed. Install it with: brew install ffmpeg"; exit 1; }
+(cd engine && uv sync --quiet)
+cd web && pnpm install --silent && pnpm build >/dev/null && cd ..
+trap 'kill 0' EXIT INT TERM
+(cd engine && uv run python -m genesis) &
+(cd web && pnpm start -p "${PORT:-3000}" -H 127.0.0.1) &
+wait
